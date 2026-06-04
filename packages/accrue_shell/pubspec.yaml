@@ -1,0 +1,56 @@
+name: accrue_shell
+description: Reusable shell layout with BLoC integration for Accrue application.
+version: 1.0.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=1.17.0"
+
+dependencies:
+  accrue_core:
+    git:
+      url: https://github.com/astudilloalex/accrue-frontend.git
+      path: packages/accrue_core
+      ref: prod
+  accrue_directory:
+    git:
+      url: https://github.com/astudilloalex/accrue-frontend.git
+      path: packages/accrue_directory
+      ref: prod
+  accrue_storage:
+    git:
+      url: https://github.com/astudilloalex/accrue-frontend.git
+      path: packages/accrue_storage
+      ref: prod
+  accrue_ui:
+    git:
+      url: https://github.com/astudilloalex/accrue-frontend.git
+      path: packages/accrue_ui
+      ref: prod
+  app_logging:
+    git:
+      url: https://github.com/astudilloalex/accrue-frontend.git
+      path: packages/app_logging
+      ref: prod
+  collection: ^1.19.0
+  equatable: ^2.0.8
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  fpdart: ^1.2.0
+  get_it: ^9.2.1
+  go_router: ^17.1.0
+  loader_overlay: ^5.0.0
+  subscription_module:
+    git:
+      url: https://github.com/astudilloalex/accrue-frontend.git
+      path: packages/subscription_module
+      ref: prod
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lint: ^2.8.0
+  mocktail: ^1.0.4

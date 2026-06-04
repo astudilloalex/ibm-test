@@ -1,0 +1,28 @@
+name: accrue_workspace
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.9.0 <4.0.0'
+
+workspace:
+  - apps/accrue_app
+  - packages/accrue_core
+  - packages/accrue_directory
+  - packages/accrue_network
+  - packages/auth_module
+  - packages/app_logging
+  - packages/accrue_storage
+  - packages/subscription_module
+  - packages/accrue_ui
+  - packages/accrue_shell
+  - packages/dashboard_module
+  - packages/workspace_module
+  - packages/accounting_module
+
+
+dev_dependencies:
+  lint: ^2.8.0
+  melos: ^7.4.0
+  path: ^1.9.1
+  yaml: ^3.1.3
+  yaml_edit: ^2.2.4

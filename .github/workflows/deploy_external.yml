@@ -1,0 +1,78 @@
+name: Build and Push to External Repo
+
+on:
+  push:
+    branches:
+      - dev
+      - qa
+      - prod
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Create Firebase Options
+        run: echo "$FIREBASE_OPTIONS_DART" | base64 -d > apps/accrue_app/lib/firebase_options.dart
+        env:
+          FIREBASE_OPTIONS_DART: ${{ secrets.FIREBASE_OPTIONS_DART }}
+
+      - name: Install dependencies
+        run: flutter pub get
+        working-directory: apps/accrue_app
+
+      - name: Build Web
+        run: flutter build web --release --base-href "/"
+        working-directory: apps/accrue_app
+
+      # DEPLOY TO DEV
+      - name: Push to External Repository (DEV)
+        if: github.ref == 'refs/heads/dev'
+        uses: cpina/github-action-push-to-another-repository@main
+        env:
+          API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB_FOR_DEPLOY }}
+        with:
+          source-directory: 'apps/accrue_app/build/web'
+          destination-github-username: 'astudilloalex'
+          destination-repository-name: 'accrue-web-deploy-dev'
+          target-branch: 'main'
+          create-target-branch-if-needed: true
+          user-email: 'astudilloalex1@gmail.com'
+          commit-message: '[DEV] Deploy: ${{ github.event.head_commit.message }}'
+
+      # DEPLOY TO QA
+      - name: Push to External Repository (QA)
+        if: github.ref == 'refs/heads/qa'
+        uses: cpina/github-action-push-to-another-repository@main
+        env:
+          API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB_FOR_DEPLOY }}
+        with:
+          source-directory: 'apps/accrue_app/build/web'
+          destination-github-username: 'astudilloalex'
+          destination-repository-name: 'accrue-web-deploy-qa'
+          target-branch: 'main'
+          create-target-branch-if-needed: true
+          user-email: 'astudilloalex1@gmail.com'
+          commit-message: '[QA] Deploy: ${{ github.event.head_commit.message }}'
+
+      # DEPLOY TO PROD
+      - name: Push to External Repository (PROD)
+        if: github.ref == 'refs/heads/prod'
+        uses: cpina/github-action-push-to-another-repository@main
+        env:
+          API_TOKEN_GITHUB: ${{ secrets.API_TOKEN_GITHUB_FOR_DEPLOY }}
+        with:
+          source-directory: 'apps/accrue_app/build/web'
+          destination-github-username: 'astudilloalex'
+          destination-repository-name: 'accrue-web-deploy-prod'
+          target-branch: 'main'
+          create-target-branch-if-needed: true
+          user-email: 'astudilloalex1@gmail.com'
+          commit-message: '[PROD] Deploy: ${{ github.event.head_commit.message }}'

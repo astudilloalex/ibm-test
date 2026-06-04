@@ -1,0 +1,32 @@
+name: dashboard_module
+description: Dashboard feature module for Accrue.
+version: 1.0.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=1.17.0"
+
+dependencies:
+  accrue_core:
+    git:
+      url: https://github.com/astudilloalex/accrue-frontend.git
+      path: packages/accrue_core
+      ref: prod
+  accrue_ui:
+    git:
+      url: https://github.com/astudilloalex/accrue-frontend.git
+      path: packages/accrue_ui
+      ref: prod
+  equatable: ^2.0.8
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  get_it: ^9.2.1
+  go_router: ^17.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lint: ^2.8.0

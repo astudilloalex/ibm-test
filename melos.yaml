@@ -1,0 +1,17 @@
+name: accrue
+
+packages:
+  - packages/**
+  - apps/**
+
+command:
+  bootstrap:
+    usePubspecOverrides: true
+    runPubGetInParallel: true
+
+scripts:
+  analyze:
+    exec: dart analyze .
+  sync_versions:
+    run: dart run scripts/sync_versions.dart
+    description: "Sync all pubspec.yaml files with versions.json"

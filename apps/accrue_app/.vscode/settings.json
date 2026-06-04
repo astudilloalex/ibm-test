@@ -1,0 +1,6 @@
+{
+  "cmake.configureOnOpen": false,
+  "cmake.buildBeforeRun": false,
+  "dart.flutterSelectDeviceId": "linux",
+  "dart.flutterSdkPath": null
+}
